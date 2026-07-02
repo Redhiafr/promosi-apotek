@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APOTEK 2.0 — Sistem Informasi Farmasi Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection {
+            background: #10b981;
+            color: #000;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+            }
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scan-line {
+            0% {
+                top: -2px;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: #10b981;
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.visible.delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .animate-on-scroll.visible.delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .animate-on-scroll.visible.delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .animate-on-scroll.visible.delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .animate-on-scroll.visible.delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .animate-on-scroll.visible.delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 0%, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .card-feature {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(16, 185, 129, 0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .card-feature:hover::before {
+            opacity: 1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981, #34d399, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-subtle {
+            background: linear-gradient(135deg, #e5e5e5, #a3a3a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .marquee-track {
+            animation: marquee 30s linear infinite;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-delay {
+            animation: float 6s ease-in-out 2s infinite;
+        }
+
+        .mockup-window {
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .mockup-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #10b981, rgba(16, 185, 129, 0.1));
+        }
+
+        .problem-card {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #ef4444, #f59e0b);
+            border-radius: 2px;
+        }
+
+        .solution-card {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #10b981, #34d399);
+            border-radius: 2px;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .glass,
+            .glass-hover {
+                background: #f9fafb !important;
+                border-color: #e5e7eb !important;
+            }
+
+            .text-white,
+            .text-neutral-300,
+            .text-neutral-400,
+            .text-neutral-500 {
+                color: #111 !important;
+            }
+
+            .text-gradient,
+            .text-gradient-subtle {
+                -webkit-text-fill-color: #111 !important;
+            }
+
+            section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#0a0a0a] text-white font-sans antialiased">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 no-print"
+        style="background: rgba(10,10,10,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-brand-500 flex items-center justify-center">
+                    <span class="text-black font-bold text-sm">A2</span>
+                </div>
+                <span class="text-white font-semibold tracking-tight">APOTEK <span
+                        class="text-brand-400">2.0</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400">
+                <a href="#masalah" class="hover:text-white transition-colors">Masalah</a>
+                <a href="#fitur" class="hover:text-white transition-colors">Fitur</a>
+                <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
+                <a href="#teknis" class="hover:text-white transition-colors">Teknis</a>
+                <a href="#implementasi" class="hover:text-white transition-colors">Implementasi</a>
+            </div>
+            <a href="#cta"
+                class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-brand-500 text-black text-xs font-semibold tracking-wide rounded-lg hover:bg-brand-400 transition-all">
+                MINTA PENAWARAN
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="min-h-screen flex items-center justify-center hero-gradient relative overflow-hidden pt-16">
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl floating"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gold-500/5 rounded-full blur-3xl floating-delay"></div>
+        <div
+            class="absolute top-20 right-10 w-px h-40 bg-gradient-to-b from-transparent via-brand-500/30 to-transparent hidden lg:block">
+        </div>
+        <div
+            class="absolute bottom-20 left-10 w-px h-40 bg-gradient-to-b from-transparent via-gold-500/20 to-transparent hidden lg:block">
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass badge-glow mb-8"
+                style="animation: fadeInUp 0.8s ease-out forwards;">
+                <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                <span class="text-xs font-medium tracking-widest uppercase text-brand-300">Proposal Sistem Informasi
+                    Farmasi</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.05] mb-6"
+                style="animation: fadeInUp 0.8s ease-out 0.15s forwards; opacity: 0;">
+                APOTEK <span class="text-gradient italic">2.0</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl md:text-2xl font-light text-neutral-300 max-w-3xl mx-auto leading-relaxed mb-4"
+                style="animation: fadeInUp 0.8s ease-out 0.3s forwards; opacity: 0;">
+                Platform manajemen farmasi terintegrasi dengan
+            </p>
+            <p class="text-lg sm:text-xl md:text-2xl font-light max-w-3xl mx-auto leading-relaxed mb-10"
+                style="animation: fadeInUp 0.8s ease-out 0.4s forwards; opacity: 0;">
+                <span class="text-brand-400 font-medium">otomasi transaksi</span>, <span
+                    class="text-gold-400 font-medium">stok cerdas</span>, & <span
+                    class="text-brand-300 font-medium">analitik real-time</span>
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+                style="animation: fadeInUp 0.8s ease-out 0.55s forwards; opacity: 0;">
+                <a href="#fitur"
+                    class="group inline-flex items-center gap-3 px-8 py-4 bg-white text-black text-sm font-semibold tracking-wide rounded-xl hover:bg-neutral-100 transition-all">
+                    LIHAT FITUR LENGKAP
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                </a>
+                <a href="#masalah"
+                    class="inline-flex items-center gap-3 px-8 py-4 glass text-white text-sm font-medium tracking-wide rounded-xl hover:bg-white/10 transition-all">
+                    APA MASALAHNYA?
+                </a>
+            </div>
+
+            <!-- Hero Mockup -->
+            <div class="relative max-w-4xl mx-auto" style="animation: scaleIn 1s ease-out 0.7s forwards; opacity: 0;">
+                <div class="mockup-window shadow-2xl shadow-black/50">
+                    <div class="mockup-bar">
+                        <div class="mockup-dot bg-red-500/80"></div>
+                        <div class="mockup-dot bg-yellow-500/80"></div>
+                        <div class="mockup-dot bg-green-500/80"></div>
+                        <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/dashboard</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-[#0d0d0d]">
+                        <!-- Fake Dashboard -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
+                            <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20">
+                                <div class="text-[10px] text-brand-400 uppercase tracking-widest mb-1">Omzet Hari Ini
+                                </div>
+                                <div class="text-xl md:text-2xl font-semibold text-white stat-number">Rp 12.4M</div>
+                                <div class="text-[10px] text-brand-400 mt-1">↑ 18% dari kemarin</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gold-500/10 border border-gold-500/20">
+                                <div class="text-[10px] text-gold-400 uppercase tracking-widest mb-1">Transaksi</div>
+                                <div class="text-xl md:text-2xl font-semibold text-white stat-number">147</div>
+                                <div class="text-[10px] text-gold-400 mt-1">↑ 12 resep hari ini</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                                <div class="text-[10px] text-neutral-400 uppercase tracking-widest mb-1">Lab Bersih
+                                </div>
+                                <div class="text-xl md:text-2xl font-semibold text-white stat-number">Rp 3.8M</div>
+                                <div class="text-[10px] text-brand-400 mt-1">● Surplus</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/15">
+                                <div class="text-[10px] text-neutral-400 uppercase tracking-widest mb-1">Stok Kritis
+                                </div>
+                                <div class="text-xl md:text-2xl font-semibold text-red-400 stat-number">5</div>
+                                <div class="text-[10px] text-red-400 mt-1">↓ Perlu restock</div>
+                            </div>
+                        </div>
+                        <!-- Fake Chart Area -->
+                        <div
+                            class="h-32 md:h-40 rounded-xl bg-white/[0.02] border border-white/5 flex items-end justify-between px-4 pb-4 gap-2">
+                            <div class="flex-1 bg-brand-500/20 rounded-t" style="height:45%"></div>
+                            <div class="flex-1 bg-brand-500/30 rounded-t" style="height:60%"></div>
+                            <div class="flex-1 bg-brand-500/25 rounded-t" style="height:50%"></div>
+                            <div class="flex-1 bg-brand-500/40 rounded-t" style="height:75%"></div>
+                            <div class="flex-1 bg-brand-500/35 rounded-t" style="height:65%"></div>
+                            <div class="flex-1 bg-brand-500/50 rounded-t" style="height:85%"></div>
+                            <div class="flex-1 bg-brand-500/60 rounded-t" style="height:95%"></div>
+                            <div class="flex-1 bg-brand-500 rounded-t" style="height:100%"></div>
+                            <div class="flex-1 bg-brand-500/70 rounded-t hidden sm:block" style="height:90%"></div>
+                            <div class="flex-1 bg-brand-500/55 rounded-t hidden sm:block" style="height:80%"></div>
+                            <div class="flex-1 bg-brand-500/65 rounded-t hidden md:block" style="height:88%"></div>
+                            <div class="flex-1 bg-brand-500/75 rounded-t hidden md:block" style="height:92%"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Glow under mockup -->
+                <div
+                    class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-3/4 h-40 bg-brand-500/10 blur-3xl rounded-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-500 no-print"
+            style="animation: fadeInUp 1s ease-out 1.2s forwards; opacity: 0;">
+            <span class="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- ========== MARQUEE TRUST ========== -->
+    <section class="py-8 border-y border-white/5 overflow-hidden no-print">
+        <div class="flex whitespace-nowrap">
+            <div class="flex items-center gap-12 px-6 marquee-track">
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Luxury POS System</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">FEFO Inventory</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Real-time Analytics</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Auto HPP Calculation</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Multi-Satuan
+                    Conversion</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Role-Based Access</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Batch Tracking</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Tax Automation</span>
+                <span class="text-brand-500/40">✦</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Luxury POS System</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">FEFO Inventory</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Real-time Analytics</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Auto HPP Calculation</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Multi-Satuan
+                    Conversion</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Role-Based Access</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Batch Tracking</span>
+                <span class="text-brand-500/40">✦</span>
+                <span class="text-sm text-neutral-600 font-medium tracking-widest uppercase">Tax Automation</span>
+                <span class="text-brand-500/40">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROBLEM & SOLUTION ========== -->
+    <section id="masalah" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-20 animate-on-scroll">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-500 mb-4 block">01 —
+                    Analisis</span>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-6">
+                    Masalah yang <span class="italic text-gradient">menggerus</span> profit
+                </h2>
+                <p class="text-neutral-400 text-lg font-light leading-relaxed">
+                    Apotek modern tidak bisa lagi mengandalkan pencatatan manual. Berikut tiga masalah kritis yang
+                    langsung memukul bottom line bisnis Anda.
+                </p>
+            </div>
+
+            <!-- Problems vs Solutions -->
+            <div class="space-y-8 md:space-y-12">
+                <!-- Problem 1 -->
+                <div class="grid md:grid-cols-2 gap-6 animate-on-scroll">
+                    <div class="problem-card glass rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
+                                <i data-lucide="trending-down" class="w-5 h-5 text-red-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-red-400">Masalah #1</span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Kesalahan Hitung Laba Bersih</h3>
+                        <p class="text-neutral-400 font-light leading-relaxed">Fluktuasi harga modal dari distributor
+                            menyebabkan perhitungan laba manual sering meleset. Pemilik tidak tahu secara pasti berapa
+                            keuntungan riil harian.</p>
+                    </div>
+                    <div class="solution-card glass rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-brand-400">Solusi APOTEK
+                                2.0</span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Laporan Laba Rugi Real-time</h3>
+                        <p class="text-neutral-400 font-light leading-relaxed">Otomatisasi perhitungan HPP (Harga Pokok
+                            Penjualan) memastikan setiap rupiah laba tercatat akurat. Dashboard interaktif menampilkan
+                            laba bersih <span class="text-brand-300">secara langsung</span>.</p>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="grid md:grid-cols-2 gap-6 animate-on-scroll delay-1">
+                    <div class="problem-card glass rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 text-red-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-red-400">Masalah #2</span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Obat Kadaluarsa Tidak Terpantau</h3>
+                        <p class="text-neutral-400 font-light leading-relaxed">Tanpa sistem peringatan dini, obat
+                            kadaluarsa tersembunyi di rak. Kerugian langsung dari barang yang harus dibuang bisa
+                            mencapai jutaan rupiah per bulan.</p>
+                    </div>
+                    <div class="solution-card glass rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-brand-400">Solusi APOTEK
+                                2.0</span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Monitoring FEFO Otomatis</h3>
+                        <p class="text-neutral-400 font-light leading-relaxed">Metode <strong class="text-white">First
+                                Expired First Out</strong> memastikan obat dengan tanggal kedaluwarsa terdekat selalu
+                            prioritas keluar. Alert visual otomatis sebelum obat mendekati batas waktu.</p>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="grid md:grid-cols-2 gap-6 animate-on-scroll delay-2">
+                    <div class="problem-card glass rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5 text-red-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-red-400">Masalah #3</span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Transaksi Kasir Lambat</h3>
+                        <p class="text-neutral-400 font-light leading-relaxed">Konversi satuan (Box → Strip → Tablet)
+                            yang manual saat transaksi menyebabkan antrian panjang dan frustrasi pelanggan, terutama di
+                            jam sibuk.</p>
+                    </div>
+                    <div class="solution-card glass rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
+                                <i data-lucide="zap" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest uppercase text-brand-400">Solusi APOTEK
+                                2.0</span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Luxury POS Multi-Satuan</h3>
+                        <p class="text-neutral-400 font-light leading-relaxed">Konversi otomatis Box, Strip, dan Tablet
+                            dalam satu klik. Kasir tinggal scan barcode — sistem menghitung stok dan harga yang tepat
+                            <span class="text-brand-300">dalam hitungan milidetik</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="py-20 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+                <div class="text-center animate-on-scroll">
+                    <div class="text-4xl md:text-5xl font-bold text-gradient mb-2 stat-number" data-count="20">20</div>
+                    <div class="text-sm text-neutral-500 font-light">Modul Fitur</div>
+                </div>
+                <div class="text-center animate-on-scroll delay-1">
+                    <div class="text-4xl md:text-5xl font-bold text-gradient mb-2 stat-number">3</div>
+                    <div class="text-sm text-neutral-500 font-light">Level Akses Pengguna</div>
+                </div>
+                <div class="text-center animate-on-scroll delay-2">
+                    <div class="text-4xl md:text-5xl font-bold text-gradient mb-2 stat-number">100%</div>
+                    <div class="text-sm text-neutral-500 font-light">Otomatis HPP</div>
+                </div>
+                <div class="text-center animate-on-scroll delay-3">
+                    <div class="text-4xl md:text-5xl font-bold text-gradient mb-2 stat-number">&lt;1s</div>
+                    <div class="text-sm text-neutral-500 font-light">Kecepatan Transaksi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section id="fitur" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-20 animate-on-scroll">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-500 mb-4 block">02 —
+                    Fitur</span>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-6">
+                    20 Modul. <span class="italic text-gradient">Satu ekosistem.</span>
+                </h2>
+                <p class="text-neutral-400 text-lg font-light leading-relaxed">
+                    Setiap modul dirancang untuk menyelesaikan satu masalah spesifik — dan semuanya terhubung dalam satu
+                    alur kerja yang mulus.
+                </p>
+            </div>
+
+            <!-- Feature Category 1: Luxury POS -->
+            <div class="mb-16 animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center">
+                        <i data-lucide="monitor" class="w-5 h-5 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-medium tracking-tight">Luxury POS <span
+                            class="text-neutral-500 text-lg font-light">(Point of Sale)</span></h3>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-gold-400">13</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Fitur Kasir Cerdas</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Diskon per item atau
+                                    keseluruhan nota. Jenis diskon fleksibel: persentase atau potongan langsung dalam
+                                    Rupiah. Auto-kalkulasi instan.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-gold-400">15</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Print Nota Customizable</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Hasil cetak nota dapat
+                                    disesuaikan layout-nya sesuai kebutuhan apotek. Ukuran kertas, header, footer —
+                                    semua bisa diatur.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="tag" class="w-4 h-4 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Multi-Tier Discount</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Berlapis dan fleksibel —
+                                    diskon per item bisa digabung dengan diskon total nota. Format Rupiah atau
+                                    persentase, terserah Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="scan-barcode" class="w-4 h-4 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Smart Search & Barcode</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Cari obat via nama,
+                                    kategori, atau langsung scan barcode. Hasil instan tanpa menunggu — bahkan dengan
+                                    database puluhan ribu item.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="receipt" class="w-4 h-4 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Kalkulasi Pajak Otomatis</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Integrasi perhitungan PPN
+                                    langsung di struk penjualan. Tidak perlu hitung manual lagi — semua transparan dan
+                                    akurat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-gold-400">14</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Riwayat Penjualan</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Arsip lengkap setiap
+                                    transaksi. Filter berdasarkan tanggal, kasir, atau nomor nota untuk audit atau
+                                    analisis tren penjualan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Category 2: Master Data -->
+            <div class="mb-16 animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
+                        <i data-lucide="database" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-medium tracking-tight">Master Data <span
+                            class="text-neutral-500 text-lg font-light">(Foundation System)</span></h3>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+                            <span class="text-xs font-bold text-brand-400">3-4</span>
+                        </div>
+                        <h4 class="font-medium mb-2">Master Data Obat</h4>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed">Database lengkap obat dengan
+                            input harga beli, harga jual, satuan, dan kategori. Form input yang intuitif.</p>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+                            <span class="text-xs font-bold text-brand-400">5</span>
+                        </div>
+                        <h4 class="font-medium mb-2">Master Satuan</h4>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed">Kelola satuan: Box, Strip,
+                            Tablet, Botol, Tube — dan relasi konversi antar satuan secara terstruktur.</p>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+                            <span class="text-xs font-bold text-brand-400">6</span>
+                        </div>
+                        <h4 class="font-medium mb-2">Master Kategori</h4>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed">Klasifikasi obat: OTC, Resep,
+                            Suplemen, Alkes, dll. Memudahkan pencarian dan pelaporan per kategori.</p>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+                            <span class="text-xs font-bold text-brand-400">7</span>
+                        </div>
+                        <h4 class="font-medium mb-2">Master Supplier</h4>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed">Data lengkap distributor: kontak,
+                            alamat, terms pembayaran. Terhubung langsung ke modul pembelian.</p>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+                            <span class="text-xs font-bold text-brand-400">8-9</span>
+                        </div>
+                        <h4 class="font-medium mb-2">Pelanggan Tetap</h4>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed">Database pelanggan loyal untuk
+                            program membership, poin, atau harga khusus resep rutin.</p>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+                            <span class="text-xs font-bold text-brand-400">10</span>
+                        </div>
+                        <h4 class="font-medium mb-2">Master Pegawai & Login</h4>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed">Setiap pegawai punya akun login
+                            terpisah. Data ini menjadi kunci utama autentikasi dan pembatasan akses sistem.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Category 3: Inventory -->
+            <div class="mb-16 animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                        <i data-lucide="warehouse" class="w-5 h-5 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-medium tracking-tight">Manajemen Inventaris <span
+                            class="text-neutral-500 text-lg font-light">(Gudang & Stok)</span></h3>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-blue-400">16</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Gudang Stok Per Item</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Monitoring stok real-time
+                                    per SKU. Tampilkan lokasi rak, deskripsi, dan jumlah tersedia secara detail.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-blue-400">17</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Stok Per Batch</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Pelacakan stok
+                                    berdasarkan batch produksi. Setiap batch tercatat: tanggal masuk, no. batch, expiry
+                                    date, harga modal.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-blue-400">18-19</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Stok Opname</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Fitur audit stok lengkap:
+                                    buat jadwal opname, input fisik, bandingkan dengan sistem, dan catat selisih
+                                    otomatis.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="bell-ring" class="w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Alert Stok Rendah</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Notifikasi visual
+                                    otomatis ketika persediaan mencapai batas minimum. Tidak ada lagi "obat habis di
+                                    tengah resep".</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Multi-Location Tracking</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Pelacakan lokasi rak dan
+                                    deskripsi spesifik untuk setiap jenis obat. Temukan obat dalam hitungan detik, bukan
+                                    menit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Category 4: Purchasing -->
+            <div class="mb-16 animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                        <i data-lucide="truck" class="w-5 h-5 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-medium tracking-tight">Pembelian <span
+                            class="text-neutral-500 text-lg font-light">(Procurement)</span></h3>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-purple-400">11</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Index & Riwayat Pembelian</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Daftar seluruh pembelian
+                                    dari distributor dengan filter tanggal, supplier, dan status. Riwayat lengkap untuk
+                                    rekonsiliasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-purple-400">12</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Form Input Pembelian</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Input pembelian obat ke
+                                    distributor dengan auto-update stok dan HPP. Satu kali input, stok & harga modal
+                                    langsung terbarui.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Category 5: Analytics & Security -->
+            <div class="animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-rose-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-medium tracking-tight">Analitik & Keamanan <span
+                            class="text-neutral-500 text-lg font-light">(Intelligence Layer)</span></h3>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-rose-400">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Dashboard Interaktif</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Informasi omzet,
+                                    transaksi, laba rugi, dan stok kritis dalam satu layar. Indikator Traffic Light
+                                    untuk keputusan cepat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold text-rose-400">20</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">Laporan Laba & Rugi</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Laporan keuangan otomatis
+                                    berbasis HPP riil. Tidak perlu Excel manual lagi — cetak langsung atau export kapan
+                                    saja.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-feature glass glass-hover rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="lock" class="w-4 h-4 text-rose-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2">RBAC & Audit Log</h4>
+                                <p class="text-sm text-neutral-500 font-light leading-relaxed">Role-Based Access
+                                    Control: Admin akses semua, Kasir hanya POS+Dashboard+Stok. Setiap aksi tercatat di
+                                    audit log.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SHOWCASE ========== -->
+    <section id="showcase" class="py-24 md:py-32 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="max-w-3xl mb-16 animate-on-scroll">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-500 mb-4 block">03 —
+                    Showcase</span>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-6">
+                    Tampilan <span class="italic text-gradient">Luxury System</span>
+                </h2>
+                <p class="text-neutral-400 text-lg font-light leading-relaxed">
+                    Antarmuka yang bersih, cepat, dan profesional — karena sistem yang hebat harus terlihat hebat juga.
+                </p>
+            </div>
+
+            <!-- Showcase Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Login -->
+                <div class="animate-on-scroll">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/login</span>
+                        </div>
+                        <!-- ✅ Ganti semua isi dalam div ini jadi img -->
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/login.png" alt="Halaman Login APOTEK 2.0" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">01</span>
+                        <span class="text-sm text-neutral-400">Form Login — Autentikasi aman per pegawai</span>
+                    </div>
+                </div>
+
+                <!-- Index -->
+                <div class="animate-on-scroll">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/login</span>
+                        </div>
+                        <!-- ✅ Ganti semua isi dalam div ini jadi img -->
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/index.png" alt="Halaman Dashboard APOTEK 2.0" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">02</span>
+                        <span class="text-sm text-neutral-400">Halaman Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- Data Obat -->
+                <div class="animate-on-scroll">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/login</span>
+                        </div>
+                        <!-- ✅ Ganti semua isi dalam div ini jadi img -->
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/data-obat.png" alt="Halaman Login APOTEK 2.0" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">03</span>
+                        <span class="text-sm text-neutral-400">Halaman Data Obat</span>
+                    </div>
+                </div>
+
+                <!-- 04 — Satuan -->
+                <div class="animate-on-scroll delay-1">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/satuan</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/satuan.png" alt="Master Satuan" class="w-full h-auto block" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">04</span>
+                        <span class="text-sm text-neutral-400">Master Satuan — Box, Strip, Tablet & konversi</span>
+                    </div>
+                </div>
+
+                <!-- 05 — Kategori -->
+                <div class="animate-on-scroll delay-2">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/kategori</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/kategori.png" alt="Master Kategori" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">05</span>
+                        <span class="text-sm text-neutral-400">Master Kategori — OTC, Resep, Suplemen, dll</span>
+                    </div>
+                </div>
+
+                <!-- 06 — Supplier -->
+                <div class="animate-on-scroll">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/supplier</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/supplier.png" alt="Master Supplier" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">06</span>
+                        <span class="text-sm text-neutral-400">Master Supplier — Data distributor & kontak</span>
+                    </div>
+                </div>
+
+                <!-- 07 — Pelanggan -->
+                <div class="animate-on-scroll delay-1">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/pelanggan</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/pelanggan.png" alt="Master Pelanggan" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">07</span>
+                        <span class="text-sm text-neutral-400">Pelanggan Tetap — Database member loyal</span>
+                    </div>
+                </div>
+
+                <!-- 08 — Pegawai -->
+                <div class="animate-on-scroll delay-2">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/pegawai</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/pegawai.png" alt="Master Pegawai" class="w-full h-auto block" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">08</span>
+                        <span class="text-sm text-neutral-400">Master Pegawai — Akun login & role akses</span>
+                    </div>
+                </div>
+
+                <!-- 09 — Transaksi Pembelian -->
+                <div class="animate-on-scroll">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/pembelian</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/pembelian.png" alt="Transaksi Pembelian" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">09</span>
+                        <span class="text-sm text-neutral-400">Pembelian — Input dari distributor, auto-update
+                            stok</span>
+                    </div>
+                </div>
+
+                <!-- 10 — Transaksi Kasir -->
+                <div class="animate-on-scroll delay-1">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/kasir</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/kasir.png" alt="Transaksi Kasir" class="w-full h-auto block" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">10</span>
+                        <span class="text-sm text-neutral-400">Kasir — POS cepat, diskon fleksibel, auto-PPN</span>
+                    </div>
+                </div>
+
+                <!-- 11 — Riwayat Transaksi -->
+                <div class="animate-on-scroll delay-2">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span
+                                class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/penjualan/riwayat</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/riwayat.png" alt="Riwayat Transaksi" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">11</span>
+                        <span class="text-sm text-neutral-400">Riwayat Penjualan — Arsip & filter semua transaksi</span>
+                    </div>
+                </div>
+
+                <!-- 12 — Stok Barang -->
+                <div class="animate-on-scroll">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/gudang/stok</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/stok-obat.png" alt="Stok Barang" class="w-full h-auto block" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">12</span>
+                        <span class="text-sm text-neutral-400">Stok Obat — Monitoring real-time per SKU</span>
+                    </div>
+                </div>
+
+                <!-- 13 — Stok Opname -->
+                <div class="animate-on-scroll delay-1">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span
+                                class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/gudang/opname</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/stok-opname.png" alt="Stok Opname" class="w-full h-auto block" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">13</span>
+                        <span class="text-sm text-neutral-400">Stok Opname — Audit fisik vs sistem, catat selisih</span>
+                    </div>
+                </div>
+
+                <!-- 14 — Laporan Laba Rugi -->
+                <div class="animate-on-scroll delay-2">
+                    <div class="mockup-window shadow-2xl shadow-black/30">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot bg-red-500/80"></div>
+                            <div class="mockup-dot bg-yellow-500/80"></div>
+                            <div class="mockup-dot bg-green-500/80"></div>
+                            <span
+                                class="text-[11px] text-neutral-500 ml-3 font-mono">apotek20.local/laporan/laba-rugi</span>
+                        </div>
+                        <div class="bg-[#0d0d0d] overflow-hidden">
+                            <img src="img/laporan-laba-rugi.png" alt="Laporan Laba Rugi" class="w-full h-auto block"
+                                loading="lazy">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-neutral-600">14</span>
+                        <span class="text-sm text-neutral-400">Laba Rugi — Otomatis dari HPP riil, bukan estimasi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TECHNICAL ========== -->
+    <section id="teknis" class="py-24 md:py-32 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="max-w-3xl mb-16 animate-on-scroll">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-500 mb-4 block">04 —
+                    Spesifikasi</span>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-6">
+                    Dibangun di atas <span class="italic text-gradient">fondasi kokoh</span>
+                </h2>
+                <p class="text-neutral-400 text-lg font-light leading-relaxed">
+                    Teknologi yang teruji, bukan eksperimen. Stabil, cepat, dan mudah di-maintain.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="glass rounded-2xl p-6 animate-on-scroll">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="globe" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h4 class="font-medium mb-2">Platform</h4>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed">Berbasis Web (PHP 8.x + MySQL).
+                        Diakses dari browser manapun — tidak perlu install apapun di komputer kasir.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 animate-on-scroll delay-1">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="palette" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h4 class="font-medium mb-2">UI Framework</h4>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed">Bootstrap 5 dengan optimasi kustom
+                        Luxury Theme. Responsive di semua ukuran layar — dari PC hingga tablet.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 animate-on-scroll delay-2">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="shield" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h4 class="font-medium mb-2">Keamanan</h4>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed">Enkripsi password, RBAC ketat, audit
+                        log penuh. Sesi login timeout otomatis untuk mencegah akses tidak sah.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 animate-on-scroll delay-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="clock" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h4 class="font-medium mb-2">Zona Waktu</h4>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed">Dioptimalkan untuk WITA (Waktu
+                        Indonesia Tengah). Setiap transaksi tercatat dengan timestamp yang tepat.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 animate-on-scroll delay-4">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="printer" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h4 class="font-medium mb-2">Print System</h4>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed">Cetak nota langsung ke thermal
+                        printer 58mm/80mm. Layout struk customizable sesuai branding apotek.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 animate-on-scroll delay-5">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="database" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <h4 class="font-medium mb-2">Database</h4>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed">MySQL dengan struktur normalisasi
+                        optimal. Backup otomatis tersedia untuk menjaga keamanan data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== IMPLEMENTATION ========== -->
+    <section id="implementasi" class="py-24 md:py-32 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Left: Text -->
+                <div class="animate-on-scroll">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-500 mb-4 block">05 —
+                        Implementasi</span>
+                    <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-6">
+                        Dari nol ke <span class="italic text-gradient">go-live</span>
+                    </h2>
+                    <p class="text-neutral-400 text-lg font-light leading-relaxed mb-8">
+                        Proses implementasi yang terstruktur dan terukur. Tidak ada tebakan — setiap tahap punya
+                        deliverables yang jelas.
+                    </p>
+                    <div class="glass rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="info" class="w-5 h-5 text-brand-400"></i>
+                            <span class="text-sm font-medium text-white">Catatan Penting</span>
+                        </div>
+                        <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                            Kami menyediakan <span class="text-brand-300 font-medium">pendampingan penuh selama minggu
+                                pertama</span> setelah go-live. Tim Anda tidak akan dibiarkan "berjuang sendirian" —
+                            kami standby untuk troubleshooting dan adjustmen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Timeline -->
+                <div class="relative animate-on-scroll delay-1">
+                    <div class="timeline-line"></div>
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center flex-shrink-0 z-10">
+                                <span class="text-black text-xs font-bold">1</span>
+                            </div>
+                            <div class="glass rounded-2xl p-5 flex-1">
+                                <h4 class="font-medium mb-1">Instalasi & Konfigurasi</h4>
+                                <p class="text-sm text-neutral-500 font-light">Setup database server, hosting, dan
+                                    integrasi seluruh modul utama sistem.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-500/80 flex items-center justify-center flex-shrink-0 z-10">
+                                <span class="text-black text-xs font-bold">2</span>
+                            </div>
+                            <div class="glass rounded-2xl p-5 flex-1">
+                                <h4 class="font-medium mb-1">Migrasi Data</h4>
+                                <p class="text-sm text-neutral-500 font-light">Input data master: obat, satuan,
+                                    kategori, supplier, dan pegawai. Dari Excel atau input manual terstruktur.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-500/60 flex items-center justify-center flex-shrink-0 z-10">
+                                <span class="text-black text-xs font-bold">3</span>
+                            </div>
+                            <div class="glass rounded-2xl p-5 flex-1">
+                                <h4 class="font-medium mb-1">Training Operasional</h4>
+                                <p class="text-sm text-neutral-500 font-light">Pelatihan hands-on untuk kasir (POS) dan
+                                    staf gudang (inventaris & stok opname). Materi + praktik langsung.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-500/40 flex items-center justify-center flex-shrink-0 z-10">
+                                <span class="text-black text-xs font-bold">4</span>
+                            </div>
+                            <div class="glass rounded-2xl p-5 flex-1 border-brand-500/20">
+                                <h4 class="font-medium mb-1">Go-Live & Pendampingan</h4>
+                                <p class="text-sm text-neutral-500 font-light">Sistem aktif digunakan. Tim kami standby
+                                    7 hari penuh untuk troubleshooting, adjustmen, dan optimasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ROLE ACCESS ========== -->
+    <section class="py-24 md:py-32 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-500 mb-4 block">06 —
+                    Keamanan</span>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-6">
+                    Akses yang <span class="italic text-gradient">tepat</span>, untuk orang yang tepat
+                </h2>
+                <p class="text-neutral-400 text-lg font-light leading-relaxed">
+                    Role-Based Access Control memastikan setiap pegawai hanya melihat apa yang mereka butuhkan — tidak
+                    lebih.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Admin -->
+                <div class="glass rounded-2xl p-8 text-center animate-on-scroll relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-400 to-gold-400"></div>
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-brand-500/10 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="crown" class="w-8 h-8 text-brand-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2">Owner / Admin</h3>
+                    <p class="text-sm text-neutral-500 font-light mb-6">Akses penuh ke seluruh sistem</p>
+                    <div class="space-y-2 text-left">
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>Semua fitur Master Data</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>Dashboard & Analitik</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>Laporan Laba Rugi</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>Manajemen Pegawai</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>Pembelian & Gudang</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>POS (Kasir)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 flex-shrink-0"></i>
+                            <span>Audit Log & Settings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kasir -->
+                <div class="glass rounded-2xl p-8 text-center animate-on-scroll delay-1 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-400 to-gold-600"></div>
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-gold-500/10 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="scan-line" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2">Kasir</h3>
+                    <p class="text-sm text-neutral-500 font-light mb-6">Akses terbatas ke operasional harian</p>
+                    <div class="space-y-2 text-left">
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>
+                            <span>Dashboard (View Only)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>
+                            <span>POS (Kasir)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>
+                            <span>Riwayat Penjualan</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>
+                            <span>Cek Stok Obat (View)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-neutral-700 flex-shrink-0"></i>
+                            <span class="line-through">Laporan Keuangan</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-neutral-700 flex-shrink-0"></i>
+                            <span class="line-through">Master Data (CRUD)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-neutral-700 flex-shrink-0"></i>
+                            <span class="line-through">Pengaturan Sistem</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gudang -->
+                <div class="glass rounded-2xl p-8 text-center animate-on-scroll delay-2 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="package" class="w-8 h-8 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2">Bagian Gudang</h3>
+                    <p class="text-sm text-neutral-500 font-light mb-6">Fokus pada manajemen inventaris</p>
+                    <div class="space-y-2 text-left">
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span>Stok Gudang (Full)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span>Stok Per Batch</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span>Stok Opname</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span>Pembelian dari Distributor</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-neutral-700 flex-shrink-0"></i>
+                            <span class="line-through">POS (Kasir)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-neutral-700 flex-shrink-0"></i>
+                            <span class="line-through">Laporan Keuangan</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-neutral-700 flex-shrink-0"></i>
+                            <span class="line-through">Pengaturan Sistem</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section id="cta" class="py-24 md:py-32 border-t border-white/5 relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute inset-0"
+            style="background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 70%);">
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6 md:px-12 text-center">
+            <div class="animate-on-scroll">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8">
+                    <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                    <span class="text-xs font-medium tracking-widest uppercase text-brand-300">Siap Berdiskusi</span>
+                </div>
+            </div>
+
+            <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6 animate-on-scroll delay-1">
+                Transformasi apotek Anda <span class="italic text-gradient">mulai hari ini</span>
+            </h2>
+
+            <p
+                class="text-neutral-400 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl mx-auto animate-on-scroll delay-2">
+                Berhenti menghitung laba manual. Berhenti kehilangan obat kadaluarsa. Berhenti membuat pelanggan
+                menunggu. APOTEK 2.0 menyelesaikan semuanya.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 animate-on-scroll delay-3">
+                <a href="https://wa.me/6282342065242" target="_blank"
+                    class="group inline-flex items-center gap-3 px-8 py-4 bg-brand-500 text-black text-sm font-semibold tracking-wide rounded-xl hover:bg-brand-400 transition-all shadow-lg shadow-brand-500/20">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    HUBUNGI VIA WHATSAPP
+                </a>
+                <a href="mailto:rocktoneclo98@gmail.com"
+                    class="inline-flex items-center gap-3 px-8 py-4 glass text-white text-sm font-medium tracking-wide rounded-xl hover:bg-white/10 transition-all">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    KIRIM EMAIL
+                </a>
+            </div>
+
+            <!-- Author -->
+            <div class="animate-on-scroll delay-4">
+                <div class="inline-flex items-center gap-4 glass rounded-2xl px-6 py-4">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center">
+                        <span class="text-black font-bold text-sm">CNR</span>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-sm font-medium text-white">CNR — Developer</div>
+                        <div class="text-xs text-neutral-500">Sistem Informasi Apotek 2.0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-md bg-brand-500 flex items-center justify-center">
+                    <span class="text-black font-bold text-[10px]">A2</span>
+                </div>
+                <span class="text-xs text-neutral-600">© 2025 APOTEK 2.0 — Proposal Dokumen</span>
+            </div>
+            <div class="text-xs text-neutral-700">
+                Dibuat dengan dedikasi untuk apotek modern Indonesia
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Scroll animation observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -80px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Don't unobserve to allow re-animation if needed
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('nav');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.style.background = 'rgba(10,10,10,0.95)';
+            } else {
+                navbar.style.background = 'rgba(10,10,10,0.85)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+
+</html>
